@@ -1,0 +1,1312 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerador de 1.000+ Temas Virais | Reels & IA</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Space Grotesk -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        cyber: {
+                            bg: '#07070B',
+                            surface: '#111119',
+                            surfaceHover: '#171723',
+                            border: 'rgba(255, 255, 255, 0.08)',
+                            neon: '#9CFF00',
+                            purple: '#9D00FF',
+                        }
+                    },
+                    boxShadow: {
+                        'neon': '0 0 20px rgba(156, 255, 0, 0.22)',
+                        'purple': '0 0 22px rgba(157, 0, 255, 0.28)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #07070B;
+            color: #F3F4F6;
+            overflow-x: hidden;
+        }
+        /* Subtle animated background grid */
+        .cyber-grid {
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+            background-size: 36px 36px;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #07070B;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #232333;
+            border-radius: 999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #9D00FF;
+        }
+        /* Soft highlight animation for roulette */
+        @keyframes pulseGlow {
+            0% { box-shadow: 0 0 0 rgba(156, 255, 0, 0); transform: scale(0.99); }
+            50% { box-shadow: 0 0 32px rgba(156, 255, 0, 0.35); transform: scale(1.01); }
+            100% { box-shadow: 0 0 20px rgba(156, 255, 0, 0.16); transform: scale(1); }
+        }
+        .animate-draw {
+            animation: pulseGlow 0.45s ease-out;
+        }
+        /* Hide scrollbar on horizontal chip strip */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="cyber-grid min-h-screen flex flex-col font-sans antialiased selection:bg-cyber-neon selection:text-black">
+
+    <!-- Top Ambient Glows -->
+    <div class="pointer-events-none fixed inset-0 overflow-hidden -z-10">
+        <div class="absolute -top-40 -left-40 w-96 h-96 rounded-full bg-cyber-purple/15 blur-[120px]"></div>
+        <div class="absolute top-20 -right-40 w-96 h-96 rounded-full bg-cyber-neon/10 blur-[120px]"></div>
+    </div>
+
+    <!-- Header & Dynamic Counters -->
+    <header class="sticky top-0 z-30 border-b border-cyber-border bg-cyber-bg/85 backdrop-blur-xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+                <!-- Brand -->
+                <div class="flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyber-neon to-cyber-purple flex items-center justify-center shadow-neon shrink-0">
+                            <svg class="w-5 h-5 text-black" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h1 class="font-display font-bold text-lg sm:text-xl tracking-tight text-white flex items-center gap-2">
+                                ViralLab <span class="text-cyber-neon">1000+</span>
+                            </h1>
+                            <p class="text-xs text-gray-400">Banco de temas curtos &amp; IA para Reels / Shorts</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Counters -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3">
+                    <div class="bg-cyber-surface border border-cyber-border rounded-xl px-3 py-2 flex items-center justify-between gap-2">
+                        <span class="text-[11px] uppercase tracking-wider text-gray-400 font-medium">Total</span>
+                        <span id="statTotal" class="font-display font-bold text-base sm:text-lg text-white">0</span>
+                    </div>
+                    <div class="bg-cyber-surface border border-cyber-border rounded-xl px-3 py-2 flex items-center justify-between gap-2">
+                        <span class="text-[11px] uppercase tracking-wider text-gray-400 font-medium">Filtrados</span>
+                        <span id="statFiltered" class="font-display font-bold text-base sm:text-lg text-cyber-neon">0</span>
+                    </div>
+                    <div class="bg-cyber-surface border border-cyber-border rounded-xl px-3 py-2 flex items-center justify-between gap-2">
+                        <span class="text-[11px] uppercase tracking-wider text-gray-400 font-medium">Favoritos</span>
+                        <span id="statFav" class="font-display font-bold text-base sm:text-lg text-yellow-400">0</span>
+                    </div>
+                    <div class="bg-cyber-surface border border-cyber-border rounded-xl px-3 py-2 flex items-center justify-between gap-2">
+                        <span class="text-[11px] uppercase tracking-wider text-gray-400 font-medium">Gravados</span>
+                        <span id="statDone" class="font-display font-bold text-base sm:text-lg text-cyber-purple">0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+        <!-- Hero Roulette & AI Trending Grid -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            
+            <!-- Left: Roulette / Spotlight Card -->
+            <div class="lg:col-span-7 bg-cyber-surface border border-cyber-border rounded-2xl p-5 sm:p-6 flex flex-col justify-between relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-44 h-44 bg-cyber-neon/5 rounded-full blur-3xl pointer-events-none"></div>
+                <div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                        <span id="spotlightBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-cyber-neon/10 text-cyber-neon border border-cyber-neon/30">
+                            <span class="w-1.5 h-1.5 rounded-full bg-cyber-neon animate-pulse"></span>
+                            Tema em Destaque
+                        </span>
+                        <span id="spotlightHook" class="text-xs text-gray-400 font-medium">Pronto para gravar</span>
+                    </div>
+                    
+                    <div id="spotlightCard" class="min-h-[108px] flex flex-col justify-center rounded-xl bg-black/30 border border-white/5 p-4 sm:p-5 transition-all">
+                        <h2 id="spotlightText" class="font-display font-bold text-xl sm:text-2xl lg:text-[26px] leading-snug text-white">
+                            E se a Terra parasse de girar por 1 segundo?
+                        </h2>
+                        <p id="spotlightSub" class="text-xs sm:text-sm text-gray-400 mt-2">
+                            Gancho sugerido: "Você não imagina o caos que 1 segundo causaria..."
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Roulette Action Buttons -->
+                <div class="flex flex-wrap items-center gap-2.5 mt-5">
+                    <button id="btnDraw" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-cyber-neon text-black font-bold text-sm hover:brightness-110 active:scale-[0.98] transition shadow-neon cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                        </svg>
+                        Sortear Tema
+                    </button>
+
+                    <button id="btnCopySpotlight" class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-cyber-border text-white text-sm font-medium transition cursor-pointer">
+                        <svg class="w-4 h-4 text-cyber-neon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                        </svg>
+                        Copiar
+                    </button>
+
+                    <button id="btnGenerateBatch" class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-cyber-purple/15 hover:bg-cyber-purple/25 border border-cyber-purple/40 text-purple-200 text-sm font-semibold transition cursor-pointer">
+                        <svg class="w-4 h-4 text-cyber-purple" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
+                        </svg>
+                        +50 Inéditos
+                    </button>
+                </div>
+            </div>
+
+            <!-- Right: AI Trending Search Module -->
+            <div class="lg:col-span-5 bg-cyber-surface border border-cyber-purple/35 rounded-2xl p-5 sm:p-6 flex flex-col justify-between relative overflow-hidden shadow-purple">
+                <div class="absolute -bottom-10 -right-10 w-44 h-44 bg-cyber-purple/15 rounded-full blur-3xl pointer-events-none"></div>
+                <div>
+                    <div class="flex items-center justify-between gap-2 mb-3">
+                        <h3 class="font-display font-bold text-base sm:text-lg text-white flex items-center gap-2">
+                            <svg class="w-5 h-5 text-cyber-purple" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                            </svg>
+                            Buscar Assuntos do Momento
+                        </h3>
+                        <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-cyber-purple/20 text-purple-300 border border-cyber-purple/30">
+                            Gemini IA
+                        </span>
+                    </div>
+                    <p class="text-xs text-gray-400 mb-3.5">
+                        Pesquise tendências reais ou gere 15 novos temas curtos no formato "E se..." com nota de gancho viral.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-2">
+                        <input id="aiQuery" type="text" placeholder="Ex: CLT 2026, IA no trabalho, Economia..."
+                            class="flex-1 bg-black/40 border border-cyber-border focus:border-cyber-purple focus:outline-none rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-gray-500 transition">
+                        <button id="btnSearchAI" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-cyber-purple text-white font-semibold text-sm hover:brightness-110 active:scale-[0.98] transition cursor-pointer shrink-0">
+                            <span id="aiBtnLabel">Gerar Agora</span>
+                            <svg id="aiSpinner" class="w-4 h-4 animate-spin hidden" fill="none" viewBox="0 0 24 24">
+                                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <!-- Quick Shortcuts -->
+                    <div class="flex flex-wrap gap-1.5 mt-3">
+                        <button type="button" data-ai-quick="CLT 2026 e Direitos Trabalhistas" class="ai-quick px-2.5 py-1 rounded-lg bg-white/5 hover:bg-cyber-purple/20 border border-cyber-border hover:border-cyber-purple/40 text-xs text-gray-300 transition cursor-pointer">
+                            CLT 2026
+                        </button>
+                        <button type="button" data-ai-quick="Economia Brasil e Salário Mínimo" class="ai-quick px-2.5 py-1 rounded-lg bg-white/5 hover:bg-cyber-purple/20 border border-cyber-border hover:border-cyber-purple/40 text-xs text-gray-300 transition cursor-pointer">
+                            Economia Brasil
+                        </button>
+                        <button type="button" data-ai-quick="Tecnologia e Inteligência Artificial" class="ai-quick px-2.5 py-1 rounded-lg bg-white/5 hover:bg-cyber-purple/20 border border-cyber-border hover:border-cyber-purple/40 text-xs text-gray-300 transition cursor-pointer">
+                            Tecnologia &amp; IA
+                        </button>
+                        <button type="button" data-ai-quick="Curiosidades Virais e Ciência" class="ai-quick px-2.5 py-1 rounded-lg bg-white/5 hover:bg-cyber-purple/20 border border-cyber-border hover:border-cyber-purple/40 text-xs text-gray-300 transition cursor-pointer">
+                            Curiosidades Virais
+                        </button>
+                    </div>
+                </div>
+
+                <p id="aiStatusMsg" class="text-[11px] text-gray-400 mt-3 min-h-[16px]">
+                    Os temas gerados aparecem na aba <span class="text-purple-300 font-semibold">Assuntos do Momento (IA)</span>.
+                </p>
+            </div>
+        </section>
+
+        <!-- Controls: Search, Dropdown, Status Filter & Export -->
+        <section class="bg-cyber-surface border border-cyber-border rounded-2xl p-4 sm:p-5 space-y-4">
+            <div class="flex flex-col md:flex-row gap-3">
+                <!-- Search Input -->
+                <div class="relative flex-1">
+                    <svg class="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/>
+                    </svg>
+                    <input id="searchInput" type="text" placeholder="Buscar no banco local (ex: FGTS, Sol, 6x1, Pix, sono...)"
+                        class="w-full bg-black/40 border border-cyber-border focus:border-cyber-neon focus:outline-none rounded-xl pl-10 pr-9 py-2.5 text-sm text-white placeholder-gray-500 transition">
+                    <button id="btnClearSearch" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-white cursor-pointer" title="Limpar busca">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Category Dropdown -->
+                <select id="categorySelect" class="bg-black/40 border border-cyber-border focus:border-cyber-neon focus:outline-none rounded-xl px-3.5 py-2.5 text-sm text-white cursor-pointer md:w-64">
+                    <!-- Populated by JS -->
+                </select>
+
+                <!-- Status Filter -->
+                <select id="statusSelect" class="bg-black/40 border border-cyber-border focus:border-cyber-neon focus:outline-none rounded-xl px-3.5 py-2.5 text-sm text-white cursor-pointer md:w-44">
+                    <option value="all">Todos os status</option>
+                    <option value="pending">Pendentes</option>
+                    <option value="fav">Favoritos</option>
+                    <option value="done">Já gravados</option>
+                </select>
+
+                <!-- Export Buttons -->
+                <div class="flex items-center gap-2">
+                    <button id="btnExportTxt" class="flex-1 md:flex-none px-3.5 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-cyber-border text-xs sm:text-sm font-medium text-gray-200 transition cursor-pointer whitespace-nowrap">
+                        Exportar .TXT
+                    </button>
+                    <button id="btnExportCsv" class="flex-1 md:flex-none px-3.5 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-cyber-border text-xs sm:text-sm font-medium text-gray-200 transition cursor-pointer whitespace-nowrap">
+                        Exportar .CSV
+                    </button>
+                </div>
+            </div>
+
+            <!-- Interactive Category Chips -->
+            <div id="categoryChips" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+                <!-- Populated by JS -->
+            </div>
+        </section>
+
+        <!-- Themes List Grid -->
+        <section class="space-y-4">
+            <div class="flex items-center justify-between text-xs text-gray-400 px-1">
+                <span id="resultsCountText">Carregando temas...</span>
+                <span id="pageIndicator"></span>
+            </div>
+
+            <div id="themesGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3.5">
+                <!-- Populated by JS -->
+            </div>
+
+            <!-- Empty State -->
+            <div id="emptyState" class="hidden bg-cyber-surface border border-cyber-border rounded-2xl p-10 text-center">
+                <p class="font-display font-semibold text-lg text-white mb-1">Nenhum tema encontrado</p>
+                <p class="text-sm text-gray-400 mb-4">Tente limpar a busca ou escolher outra categoria.</p>
+                <button id="btnResetFilters" class="px-4 py-2 rounded-xl bg-cyber-neon text-black font-semibold text-sm cursor-pointer">
+                    Mostrar todos os temas
+                </button>
+            </div>
+
+            <!-- Load More -->
+            <div id="loadMoreWrap" class="flex justify-center pt-2">
+                <button id="btnLoadMore" class="px-6 py-3 rounded-xl bg-cyber-surface hover:bg-cyber-surfaceHover border border-cyber-border hover:border-cyber-neon/50 text-sm font-semibold text-white transition cursor-pointer">
+                    Carregar mais temas
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-cyber-border py-5 mt-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-gray-500">
+            <span>ViralLab 1000+ &bull; Favoritos e gravados salvos localmente no navegador.</span>
+            <span>Feito para criadores de Reels, TikTok e Shorts com IA.</span>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 pointer-events-none transition-all duration-300">
+        <div class="flex items-center gap-2.5 bg-cyber-surface border border-cyber-neon/60 text-white px-4 py-3 rounded-xl shadow-neon text-sm font-medium">
+            <span class="w-2 h-2 rounded-full bg-cyber-neon"></span>
+            <span id="toastMsg">Copiado!</span>
+        </div>
+    </div>
+
+    <script>
+        /* =========================================================
+           CONFIGURAÇÃO E CATEGORIAS
+           ========================================================= */
+        const CATEGORIES = [
+            "Todos",
+            "Direitos Trabalhistas",
+            "E se... CLT",
+            "E se... Ciência & Espaço",
+            "E se... Dinheiro & Economia",
+            "E se... Corpo, Mente & Hábitos",
+            "E se... Tecnologia, IA & Sociedade",
+            "Assuntos do Momento (IA)"
+        ];
+
+        const CATEGORY_COLORS = {
+            "Direitos Trabalhistas": "bg-emerald-500/10 text-emerald-300 border-emerald-500/30",
+            "E se... CLT": "bg-lime-500/10 text-cyber-neon border-lime-500/30",
+            "E se... Ciência & Espaço": "bg-cyan-500/10 text-cyan-300 border-cyan-500/30",
+            "E se... Dinheiro & Economia": "bg-amber-500/10 text-amber-300 border-amber-500/30",
+            "E se... Corpo, Mente & Hábitos": "bg-rose-500/10 text-rose-300 border-rose-500/30",
+            "E se... Tecnologia, IA & Sociedade": "bg-indigo-500/10 text-indigo-300 border-indigo-500/30",
+            "Assuntos do Momento (IA)": "bg-cyber-purple/15 text-purple-300 border-cyber-purple/40"
+        };
+
+        /* =========================================================
+           TEMAS BASE FORNECIDOS PELO USUÁRIO (SEEDS)
+           ========================================================= */
+        const SEED_THEMES = [
+            // Direitos Trabalhistas (31)
+            { cat: "Direitos Trabalhistas", text: "Fim da escala 6x1: como funcionaria a jornada de 40h com dois dias de folga sem redução salarial?" },
+            { cat: "Direitos Trabalhistas", text: "Saúde mental na NR-1: empresas agora são obrigadas a mapear burnout e metas abusivas." },
+            { cat: "Direitos Trabalhistas", text: "Nova licença-paternidade (Lei nº 15.371/2026): ampliação escalonada até 20 dias e salário-paternidade." },
+            { cat: "Direitos Trabalhistas", text: "Trabalho em feriados no comércio: por que agora exige autorização em Convenção Coletiva?" },
+            { cat: "Direitos Trabalhistas", text: "Adicional de periculosidade de 30% para quem usa moto em vias públicas a trabalho." },
+            { cat: "Direitos Trabalhistas", text: "Faltas abonadas para exames preventivos de câncer (Lei nº 15.377/2026)." },
+            { cat: "Direitos Trabalhistas", text: "Pejotização fraudulenta: quando MEI ou PJ disfarça vínculo CLT real e gera retroativos." },
+            { cat: "Direitos Trabalhistas", text: "Direito à desconexão digital: o limite legal para mensagens do chefe no WhatsApp fora do expediente." },
+            { cat: "Direitos Trabalhistas", text: "Salário Mínimo 2026 (R$ 1.621,00): como o reajuste muda horas extras e seguro-desemprego." },
+            { cat: "Direitos Trabalhistas", text: "Acúmulo vs. Desvio de função: a diferença prática na hora de cobrar aumento." },
+            { cat: "Direitos Trabalhistas", text: "Equiparação salarial: como exigir o mesmo salário de um colega na mesma função." },
+            { cat: "Direitos Trabalhistas", text: "Banco de horas irregular: quando a empresa é obrigada a pagar tudo com 50% a mais." },
+            { cat: "Direitos Trabalhistas", text: "Adicional noturno: por que a hora entre 22h e 5h vale 52 minutos e 30 segundos?" },
+            { cat: "Direitos Trabalhistas", text: "Atraso no salário após o 5º dia útil: multas e direitos do trabalhador." },
+            { cat: "Direitos Trabalhistas", text: "Descontos indevidos no holerite: o que a empresa nunca pode descontar sem autorização." },
+            { cat: "Direitos Trabalhistas", text: "Rescisão indireta ('Justa causa no patrão'): quando sair recebendo tudo como demitido." },
+            { cat: "Direitos Trabalhistas", text: "Demissão por acordo legal (Art. 484-A): saque de 80% do FGTS e 20% da multa." },
+            { cat: "Direitos Trabalhistas", text: "O golpe da carta de demissão escrita à mão sob pressão para evitar a multa de 40%." },
+            { cat: "Direitos Trabalhistas", text: "Aviso prévio proporcional: como funcionam os 3 dias extras por ano trabalhado." },
+            { cat: "Direitos Trabalhistas", text: "Prazo de 10 dias para pagar a rescisão: atrasou, a multa é de 1 salário inteiro." },
+            { cat: "Direitos Trabalhistas", text: "FGTS atrasado: como conferir os 8% mensais no app e o que fazer se estiver zerado." },
+            { cat: "Direitos Trabalhistas", text: "Limite de atestados médicos e a regra dos 15 dias para encaminhamento ao INSS." },
+            { cat: "Direitos Trabalhistas", text: "Atestado de acompanhamento: quando faltar para levar filho ao médico é abonado." },
+            { cat: "Direitos Trabalhistas", text: "Estabilidade de 12 meses após acidente de trabalho ou doença ocupacional (B91)." },
+            { cat: "Direitos Trabalhistas", text: "Estabilidade da gestante: direito garantido mesmo no contrato de experiência." },
+            { cat: "Direitos Trabalhistas", text: "Trabalhar nas férias vendidas ilegalmente: a empresa pode ser condenada a pagar em dobro." },
+            { cat: "Direitos Trabalhistas", text: "Fracionamento de férias em até 3 períodos: quais são as regras e proibições." },
+            { cat: "Direitos Trabalhistas", text: "Assédio moral silencioso e metas abusivas: quais provas realmente valem na Justiça." },
+            { cat: "Direitos Trabalhistas", text: "Revista íntima e monitoramento excessivo de câmeras e computadores corporativos." },
+            { cat: "Direitos Trabalhistas", text: "Home office e ajuda de custo: quem paga luz, internet e equipamentos no teletrabalho." },
+            { cat: "Direitos Trabalhistas", text: "Prazo de 2 e 5 anos na Justiça do Trabalho: não perca o tempo de cobrar seus direitos." },
+
+            // E se... CLT (30)
+            { cat: "E se... CLT", text: "E se você se recusar a fazer hora extra de última hora?" },
+            { cat: "E se... CLT", text: "E se a empresa atrasar seu salário por 3 meses seguidos?" },
+            { cat: "E se... CLT", text: "E se o chefe mandar mensagem de trabalho nas suas férias?" },
+            { cat: "E se... CLT", text: "E se você faltar no feriado sem acordo sindical?" },
+            { cat: "E se... CLT", text: "E se você pedir demissão e se arrepender no dia seguinte?" },
+            { cat: "E se... CLT", text: "E se você descobrir que o FGTS nunca foi depositado?" },
+            { cat: "E se... CLT", text: "E se você chegar atrasado 10 minutos todos os dias?" },
+            { cat: "E se... CLT", text: "E se a empresa te rebaixar de cargo mantendo o salário?" },
+            { cat: "E se... CLT", text: "E se você gravar uma humilhação do chefe escondido?" },
+            { cat: "E se... CLT", text: "E se você engravidar durante o aviso prévio?" },
+            { cat: "E se... CLT", text: "E se você trabalhar nas férias e assinar o recibo mesmo assim?" },
+            { cat: "E se... CLT", text: "E se a empresa te demitir por justa causa sem provas?" },
+            { cat: "E se... CLT", text: "E se você se acidentar no caminho de casa para o trabalho?" },
+            { cat: "E se... CLT", text: "E se você não bater o ponto na hora do almoço?" },
+            { cat: "E se... CLT", text: "E se a empresa obrigar você a abrir um MEI para continuar trabalhando?" },
+            { cat: "E se... CLT", text: "E se você apresentar 4 atestados médicos diferentes no mesmo mês?" },
+            { cat: "E se... CLT", text: "E se a empresa descontar um prejuízo que você não causou?" },
+            { cat: "E se... CLT", text: "E se você cumprir aviso prévio trabalhando de casa?" },
+            { cat: "E se... CLT", text: "E se você descobrir que ganha menos que um colega na mesma função?" },
+            { cat: "E se... CLT", text: "E se a empresa fechar as portas do nada e sumir?" },
+            { cat: "E se... CLT", text: "E se você tirar férias, mas a empresa não pagar 2 dias antes?" },
+            { cat: "E se... CLT", text: "E se você se recusar a cumprir o aviso prévio após pedir demissão?" },
+            { cat: "E se... CLT", text: "E se o chefe exigir que você limpe o banheiro sem ser sua função?" },
+            { cat: "E se... CLT", text: "E se você trabalhar no domingo sem folga na semana?" },
+            { cat: "E se... CLT", text: "E se você sofrer burnout e precisar se afastar pelo INSS?" },
+            { cat: "E se... CLT", text: "E se a empresa atrasar o pagamento da rescisão além de 10 dias?" },
+            { cat: "E se... CLT", text: "E se você faltar para levar seu filho menor ao médico?" },
+            { cat: "E se... CLT", text: "E se a empresa cancelar suas férias já marcadas em cima da hora?" },
+            { cat: "E se... CLT", text: "E se você trabalhar entre 22h e 5h sem receber adicional noturno?" },
+            { cat: "E se... CLT", text: "E se você só procurar seus direitos 3 anos depois de sair da empresa?" },
+
+            // E se... Ciência & Espaço
+            { cat: "E se... Ciência & Espaço", text: "E se a Terra parasse de girar por 1 segundo?" },
+            { cat: "E se... Ciência & Espaço", text: "E se o Sol apagasse agora?" },
+            { cat: "E se... Ciência & Espaço", text: "E se os oceanos secassem?" },
+            { cat: "E se... Ciência & Espaço", text: "E se a gravidade fosse metade da atual?" },
+            { cat: "E se... Ciência & Espaço", text: "E se a Lua caísse na Terra?" },
+            { cat: "E se... Ciência & Espaço", text: "E se os dinossauros nunca tivessem sido extintos?" },
+            { cat: "E se... Ciência & Espaço", text: "E se a Terra fosse plana de verdade?" },
+            { cat: "E se... Ciência & Espaço", text: "E se um asteroide gigante fosse atingir a Terra em 30 dias?" },
+            { cat: "E se... Ciência & Espaço", text: "E se todos os animais ficassem do tamanho de elefantes?" },
+            { cat: "E se... Ciência & Espaço", text: "E se o oxigênio da Terra dobrasse por 1 minuto?" },
+            { cat: "E se... Ciência & Espaço", text: "E se a Lua desaparecesse esta noite?" },
+            { cat: "E se... Ciência & Espaço", text: "E se a água doce do planeta acabasse em 1 ano?" },
+            { cat: "E se... Ciência & Espaço", text: "E se a velocidade da luz fosse igual à velocidade do som?" },
+            { cat: "E se... Ciência & Espaço", text: "E se o núcleo da Terra esfriasse de repente?" },
+            { cat: "E se... Ciência & Espaço", text: "E se a humanidade descobrisse vida inteligente fora da Terra hoje?" },
+
+            // E se... Dinheiro & Economia
+            { cat: "E se... Dinheiro & Economia", text: "E se todo mundo parasse de trabalhar por 1 mês?" },
+            { cat: "E se... Dinheiro & Economia", text: "E se o dinheiro deixasse de existir amanhã?" },
+            { cat: "E se... Dinheiro & Economia", text: "E se o salário mínimo fosse R$ 10 mil?" },
+            { cat: "E se... Dinheiro & Economia", text: "E se ninguém pagasse imposto?" },
+            { cat: "E se... Dinheiro & Economia", text: "E se todo mundo fosse rico?" },
+            { cat: "E se... Dinheiro & Economia", text: "E se o dólar valesse R$ 1?" },
+            { cat: "E se... Dinheiro & Economia", text: "E se você ganhasse na loteria e contasse pra todo mundo?" },
+            { cat: "E se... Dinheiro & Economia", text: "E se a aposentadoria acabasse?" },
+            { cat: "E se... Dinheiro & Economia", text: "E se o petróleo acabasse amanhã?" },
+            { cat: "E se... Dinheiro & Economia", text: "E se o preço da gasolina fosse R$ 1?" },
+            { cat: "E se... Dinheiro & Economia", text: "E se os bancos fechassem e ninguém pudesse sacar dinheiro?" },
+            { cat: "E se... Dinheiro & Economia", text: "E se o Pix deixasse de funcionar no Brasil amanhã?" },
+            { cat: "E se... Dinheiro & Economia", text: "E se o aluguel fosse proibido e ninguém pudesse cobrar?" },
+            { cat: "E se... Dinheiro & Economia", text: "E se todos os empregos pagassem exatamente o mesmo salário?" },
+            { cat: "E se... Dinheiro & Economia", text: "E se você ganhasse R$ 1 milhão hoje, mas não pudesse investir?" },
+            { cat: "E se... Dinheiro & Economia", text: "E se todo mundo pudesse ver a conta bancária de todo mundo?" },
+
+            // E se... Corpo, Mente & Hábitos
+            { cat: "E se... Corpo, Mente & Hábitos", text: "E se você não dormisse por 7 dias?" },
+            { cat: "E se... Corpo, Mente & Hábitos", text: "E se você vivesse 200 anos?" },
+            { cat: "E se... Corpo, Mente & Hábitos", text: "E se você parasse de comer açúcar por 30 dias?" },
+            { cat: "E se... Corpo, Mente & Hábitos", text: "E se você só bebesse água por 30 dias?" },
+            { cat: "E se... Corpo, Mente & Hábitos", text: "E se você ficasse 1 ano sem celular?" },
+            { cat: "E se... Corpo, Mente & Hábitos", text: "E se você pudesse ler a mente das pessoas por 24 horas?" },
+            { cat: "E se... Corpo, Mente & Hábitos", text: "E se você nunca mais precisasse dormir?" },
+            { cat: "E se... Corpo, Mente & Hábitos", text: "E se você parasse de tomar café por 30 dias?" },
+            { cat: "E se... Corpo, Mente & Hábitos", text: "E se você só pudesse falar a verdade por 1 ano?" },
+            { cat: "E se... Corpo, Mente & Hábitos", text: "E se você tomasse banho gelado todos os dias por 1 ano?" },
+            { cat: "E se... Corpo, Mente & Hábitos", text: "E se você soubesse a data exata da sua morte?" },
+            { cat: "E se... Corpo, Mente & Hábitos", text: "E se você andasse 10 mil passos todos os dias por 90 dias?" },
+            { cat: "E se... Corpo, Mente & Hábitos", text: "E se você ficasse trancado em um quarto branco por 7 dias?" },
+            { cat: "E se... Corpo, Mente & Hábitos", text: "E se você pudesse voltar 10 anos no tempo com o que sabe hoje?" },
+
+            // E se... Tecnologia, IA & Sociedade
+            { cat: "E se... Tecnologia, IA & Sociedade", text: "E se a internet caísse no mundo inteiro por 1 dia?" },
+            { cat: "E se... Tecnologia, IA & Sociedade", text: "E se a jornada de trabalho fosse de 4 dias?" },
+            { cat: "E se... Tecnologia, IA & Sociedade", text: "E se o Brasil tivesse 1 bilhão de habitantes?" },
+            { cat: "E se... Tecnologia, IA & Sociedade", text: "E se os carros voadores existissem hoje?" },
+            { cat: "E se... Tecnologia, IA & Sociedade", text: "E se todo mundo trabalhasse de casa pra sempre?" },
+            { cat: "E se... Tecnologia, IA & Sociedade", text: "E se todo mundo falasse a mesma língua?" },
+            { cat: "E se... Tecnologia, IA & Sociedade", text: "E se os robôs fizessem todos os empregos?" },
+            { cat: "E se... Tecnologia, IA & Sociedade", text: "E se a energia elétrica acabasse no mundo por 1 semana?" },
+            { cat: "E se... Tecnologia, IA & Sociedade", text: "E se a semana tivesse 10 dias em vez de 7?" },
+            { cat: "E se... Tecnologia, IA & Sociedade", text: "E se a lei não existisse por 24 horas?" },
+            { cat: "E se... Tecnologia, IA & Sociedade", text: "E se todas as redes sociais fossem deletadas hoje?" },
+            { cat: "E se... Tecnologia, IA & Sociedade", text: "E se os aviões parassem de voar por 1 mês?" },
+            { cat: "E se... Tecnologia, IA & Sociedade", text: "E se nenhuma criança nascesse no mundo pelos próximos 10 anos?" },
+            { cat: "E se... Tecnologia, IA & Sociedade", text: "E se os supermercados ficassem sem reposição por 15 dias?" },
+            { cat: "E se... Tecnologia, IA & Sociedade", text: "E se os remédios e hospitais parassem de funcionar por 48 horas?" }
+        ];
+
+        /* =========================================================
+           MATRIZES DE EXPANSÃO PARA ATINGIR 1.000+ TEMAS ÚNICOS
+           ========================================================= */
+        const EXPANSION_POOLS = {
+            "Direitos Trabalhistas": {
+                prefixes: [
+                    "Direito CLT pouco conhecido sobre",
+                    "O que muda em 2026 sobre",
+                    "A verdade que o RH não conta sobre",
+                    "Erro caro do trabalhador ao lidar com",
+                    "Quando você pode acionar a Justiça por"
+                ],
+                subjects: [
+                    "hora extra não registrada", "ponto britânico", "intervalo de almoço cortado",
+                    "demissão após retorno de férias", "vale-transporte descontado acima de 6%",
+                    "adicional de insalubridade em grau máximo", "férias vencidas há mais de 2 anos",
+                    "trabalho em domingo consecutivo", "troca de turno sem aviso",
+                    "desconto de quebra de caixa", "exame demissional atrasado",
+                    "baixa na carteira digital atrasada", "promoção sem aumento de salário",
+                    "reunião obrigatória fora do horário", "curso obrigatório no fim de semana",
+                    "grupo de trabalho no WhatsApp à noite", "transferência de cidade forçada",
+                    "corte de comissão já vendida", "metas impossíveis e humilhação",
+                    "suspensão injusta para forçar saída", "advertência por atestado verdadeiro",
+                    "desconto de uniforme danificado", "câmera escondida no vestiário",
+                    "revista de bolsas na saída", "atestado de dentista no expediente",
+                    "licença-casamento e dias corridos", "salário-família esquecido",
+                    "13º salário atrasado", "PLR cortada sem justificativa",
+                    "contrato de experiência prorrogado duas vezes", "aviso prévio trabalhado sem redução de 2h",
+                    "FGTS não depositado na licença-maternidade", "estabilidade da CIPA",
+                    "demissão em massa sem sindicato", "pj trabalhando com horário fixo"
+                ],
+                hooks: [
+                    "Quase todo trabalhador perde dinheiro por não saber disso.",
+                    "Salve esse vídeo antes de assinar qualquer papel.",
+                    "A lei está muito clara — compartilhe com quem trabalha CLT."
+                ]
+            },
+            "E se... CLT": {
+                subjects: [
+                    "você gravar uma reunião com seu chefe", "a empresa mudar seu horário de um dia pro outro",
+                    "você perder o ônibus e chegar 30 minutos atrasado", "o patrão xingar você no grupo da empresa",
+                    "você esquecer de bater o ponto na saída", "a empresa atrasar o vale-alimentação",
+                    "você pedir aumento e receber apenas mais tarefas", "você sofrer um acidente no intervalo de almoço",
+                    "a empresa demitir você logo após suas férias", "você trabalhar em dois empregos CLT ao mesmo tempo",
+                    "seu chefe proibir você de ir ao banheiro", "você recusar um cargo de confiança sem aumento",
+                    "a empresa pagar metade do salário 'por fora'", "você pedir para ser demitido sem justa causa",
+                    "o RH sumir depois do último dia de trabalho", "você descobrir que está com função errada na carteira",
+                    "a empresa cancelar seu plano de saúde de repente", "você fazer home office sem receber ajuda de custo",
+                    "você apresentar um atestado de psicólogo", "seu colega ganhar o dobro fazendo o mesmo serviço",
+                    "a empresa obrigar você a tirar férias quando ela quer", "você trabalhar em feriado nacional sem folga compensatória",
+                    "você faltar para doar sangue", "você precisar sair mais cedo para buscar filho na escola",
+                    "a empresa descontar o dia todo por causa de 20 minutos de atraso", "você descobrir que seu chefe leu suas mensagens privadas",
+                    "você assinar o aviso prévio e mudar de ideia", "você recusar uma viagem a trabalho sem diária",
+                    "a empresa atrasar o 13º salário depois de 20 de dezembro", "você trabalhar 12 horas seguidas sem descanso",
+                    "você tiver que comprar seu próprio uniforme", "a empresa ameaçar sua estabilidade por causa de atestado",
+                    "você nunca tirar o intervalo de 15 minutos", "seu chefe ligar para você às 23h num domingo",
+                    "você descobrir que o banco de horas venceu e zerou"
+                ],
+                modifiers: [
+                    "", "por 1 semana seguida?", "e o RH ameaçar justa causa?", "e ninguém na equipe avisar você?", "e você já tiver provas no celular?"
+                ],
+                hooks: [
+                    "A resposta da CLT vai surpreender você.",
+                    "Mande esse vídeo para um colega de trabalho agora.",
+                    "Nunca reaja sem saber exatamente o que a lei diz."
+                ]
+            },
+            "E se... Ciência & Espaço": {
+                subjects: [
+                    "Júpiter ficasse na órbita da Lua", "Marte colidisse com a Terra", "os humanos conseguissem respirar debaixo d'água",
+                    "a gravidade da Terra dobrasse por 10 segundos", "todas as estrelas desaparecessem do céu",
+                    "a camada de ozônio sumisse por 1 hora", "um buraco negro do tamanho de uma moeda aparecesse aqui",
+                    "todos os vulcões da Terra entrassem em erupção juntos", "o inverno durasse 10 anos seguidos",
+                    "as abelhas fossem extintas amanhã", "todas as árvores do planeta sumissem de uma vez",
+                    "chovesse sem parar por 1 ano inteiro", "a velocidade de rotação da Terra dobrasse",
+                    "um dia durasse 48 horas em vez de 24", "a atmosfera tivesse o dobro de pressão",
+                    "o gelo dos polos derretesse em 24 horas", "a humanidade colonizasse Marte hoje",
+                    "a luz do Sol levasse 1 ano para chegar na Terra", "a água do mar fosse doce",
+                    "o som não se propagasse no ar", "a Terra perdesse o campo magnético",
+                    "os insetos ficassem do tamanho de cachorros", "todos os terremotos acontecessem ao mesmo tempo",
+                    "a chuva fosse feita de ácido fraco", "a lua ficasse duas vezes maior no céu",
+                    "os humanos pudessem enxergar no escuro total", "a Terra tivesse dois sóis",
+                    "a gravidade invertesse por 1 segundo", "os cometas caíssem na Terra todo mês",
+                    "o tempo passasse 10 vezes mais rápido na Terra"
+                ],
+                modifiers: [
+                    "", "por 24 horas?", "sem nenhum aviso prévio?", "para sempre?", "amanhã de manhã?", "e você fosse o único sabendo?"
+                ],
+                hooks: [
+                    "A física explica exatamente o que aconteceria primeiro.",
+                    "Nos primeiros 5 segundos já seria impossível escapar.",
+                    "O detalhe final é o mais assustador de todos."
+                ]
+            },
+            "E se... Dinheiro & Economia": {
+                subjects: [
+                    "a inflação fosse zero por 10 anos", "todos os cartões de crédito parassem de funcionar",
+                    "o imposto de renda acabasse no Brasil", "todas as dívidas do país fossem perdoadas hoje",
+                    "o salário fosse pago por semana em vez de por mês", "você guardasse R$ 10 por dia durante 20 anos",
+                    "a moeda física deixasse de existir totalmente", "um imóvel custasse o mesmo em qualquer cidade",
+                    "a gasolina dobrasse de preço amanhã", "o preço da comida caísse pela metade",
+                    "todos os bancos cobrassem zero tarifas", "você só pudesse pagar tudo em dinheiro vivo",
+                    "a bolsa de valores fechasse por 1 mês", "o Bitcoin valesse 1 milhão de dólares",
+                    "o real se tornasse a moeda mais forte do mundo", "ninguém mais comprasse parcelado no cartão",
+                    "o governo imprimisse o dobro de dinheiro amanhã", "você perdesse todo o acesso à sua conta por 30 dias",
+                    "a taxa de juros caísse para 1% ao ano", "todos os shoppings fechassem para sempre",
+                    "você recebesse seu salário em dólar morando no Brasil", "a previdência privada substituísse o INSS",
+                    "você começasse a investir só com R$ 50 por mês", "o crédito imobiliário parasse de existir",
+                    "todo produto importado tivesse imposto zero", "você ganhasse R$ 5 mil extras todo mês mas não pudesse gastar",
+                    "a Black Friday acontecesse todo mês", "o frete de qualquer compra fosse grátis para sempre",
+                    "você tivesse que viver 30 dias apenas com R$ 500", "as gorjetas fossem obrigatórias em todo comércio"
+                ],
+                modifiers: [
+                    "", "a partir de amanhã?", "por 1 ano inteiro?", "e todo mundo soubesse?", "no Brasil inteiro?"
+                ],
+                hooks: [
+                    "Seu bolso sentiria o impacto nas primeiras 24 horas.",
+                    "A maioria das pessoas acha que seria bom — mas não é.",
+                    "Veja quem ganharia e quem perderia tudo nesse cenário."
+                ]
+            },
+            "E se... Corpo, Mente & Hábitos": {
+                subjects: [
+                    "você ficasse 30 dias sem olhar o celular antes de dormir", "você nunca mais comesse fritura",
+                    "você meditasse 20 minutos todos os dias por 6 meses", "você parasse de reclamar por 21 dias",
+                    "você lesse 10 páginas por dia durante 5 anos", "você dormisse 5 horas por noite por 1 ano",
+                    "você bebesse 4 litros de água todos os dias", "você fizesse flexões todos os dias por 100 dias",
+                    "você parasse de comer carne por 60 dias", "você só ouvisse música instrumental por 1 mês",
+                    "você nunca mais sentisse dor física", "você pudesse esquecer qualquer memória ruim",
+                    "você lembrasse de 100% de tudo que já estudou", "você ficasse 48 horas em silêncio absoluto",
+                    "você acordasse às 5h da manhã por 90 dias", "você eliminasse o refrigerante por 1 ano",
+                    "você comesse no mesmo horário todos os dias", "você tomasse sol 15 minutos toda manhã",
+                    "você nunca mais sentisse medo", "você pudesse pausar o tempo quando quisesse",
+                    "você trocasse o elevador pela escada por 6 meses", "você escrevesse suas metas todo dia por 1 ano",
+                    "você ficasse 14 dias sem redes sociais", "você dormisse 10 horas toda noite por 30 dias",
+                    "você parasse de comer pão por 30 dias", "você nunca mais precisasse comer para viver",
+                    "você pudesse sentir exatamente o que os outros sentem", "você perdesse a noção de passado e futuro",
+                    "você treinasse 30 minutos todo dia sem falhar", "você desligasse todas as notificações para sempre"
+                ],
+                modifiers: [
+                    "", "a partir de hoje?", "por 30 dias seguidos?", "e nunca mais voltasse atrás?"
+                ],
+                hooks: [
+                    "Nos primeiros 3 dias seu cérebro entra em alerta.",
+                    "A ciência mostra uma mudança clara depois da segunda semana.",
+                    "Você toparia fazer esse desafio?"
+                ]
+            },
+            "E se... Tecnologia, IA & Sociedade": {
+                subjects: [
+                    "a IA substituísse todos os professores do mundo", "todo carro fosse 100% autônomo amanhã",
+                    "as senhas deixassem de existir e tudo usasse biometria", "o Wi-Fi funcionasse em qualquer lugar da floresta",
+                    "a bateria do celular durasse 1 ano inteiro", "os celulares fossem proibidos em todo o mundo",
+                    "um robô morasse em cada casa brasileira", "toda propaganda na internet fosse bloqueada para sempre",
+                    "o metaverso substituísse as escolas físicas", "ninguém mais precisasse dirigir",
+                    "a IA criasse todos os filmes e músicas daqui pra frente", "os drones entregassem todas as compras em 5 minutos",
+                    "o GPS falhasse no mundo inteiro por 24 horas", "todas as câmeras de segurança fossem desligadas",
+                    "os algoritmos das redes sociais parassem de recomendar vídeos", "todos os e-mails do mundo fossem apagados",
+                    "a tradução simultânea em tempo real fosse perfeita e grátis", "a imprensa escrita voltasse a substituir os apps",
+                    "o trabalho presencial fosse proibido em escritórios", "as reuniões online durassem no máximo 10 minutos",
+                    "todo computador parasse de funcionar às 18h", "os celulares só tivessem função de ligação e SMS",
+                    "uma IA virasse prefeita de uma grande cidade", "todos os livros fossem apenas digitais",
+                    "as impressoras 3D construíssem casas em 24 horas", "os aviões fossem 100% elétricos amanhã",
+                    "cada pessoa tivesse um clone digital para trabalhar", "o satélite da internet caísse do espaço",
+                    "todo conteúdo criado por IA tivesse selo obrigatório", "os robôs tivessem que pagar impostos"
+                ],
+                modifiers: [
+                    "", "a partir de 2027?", "no Brasil inteiro?", "do dia pra noite?", "sem opção de voltar atrás?"
+                ],
+                hooks: [
+                    "O futuro está mais perto desse cenário do que parece.",
+                    "A sociedade mudaria completamente em menos de 1 semana.",
+                    "Comenta se você viveria nesse mundo."
+                ]
+            }
+        };
+
+        /* =========================================================
+           ESTADO DA APLICAÇÃO
+           ========================================================= */
+        const STORAGE_FAV_KEY = 'virallab_favorites_v1';
+        const STORAGE_DONE_KEY = 'virallab_done_v1';
+        const STORAGE_AI_KEY = 'virallab_ai_themes_v1';
+
+        let themes = [];
+        let filteredThemes = [];
+        let favorites = new Set(JSON.parse(localStorage.getItem(STORAGE_FAV_KEY) || '[]'));
+        let doneSet = new Set(JSON.parse(localStorage.getItem(STORAGE_DONE_KEY) || '[]'));
+        let aiThemes = JSON.parse(localStorage.getItem(STORAGE_AI_KEY) || '[]');
+
+        let activeCategory = 'Todos';
+        let activeStatus = 'all';
+        let searchQuery = '';
+        let visibleCount = 36;
+        let currentSpotlight = null;
+        let batchCounter = 1;
+
+        /* =========================================================
+           GERADOR DO BANCO DE 1.000+ TEMAS
+           ========================================================= */
+        function buildInitialDatabase() {
+            const list = [];
+            const seen = new Set();
+            let idCounter = 1;
+
+            const addTheme = (cat, text, hook = "Gancho de retenção: comece mostrando a consequência mais chocante.") => {
+                const clean = text.trim();
+                if (!clean || seen.has(clean.toLowerCase())) return;
+                seen.add(clean.toLowerCase());
+                list.push({
+                    id: `t_${idCounter++}`,
+                    cat,
+                    text: clean,
+                    hook
+                });
+            };
+
+            // 1. Add user-supplied seeds first
+            SEED_THEMES.forEach(item => {
+                const defaultHook = item.cat.includes("Direitos") || item.cat.includes("CLT")
+                    ? "Dica viral: use legenda amarela/verde destacando a regra em 3 segundos."
+                    : "Dica viral: comece nos primeiros 2 segundos com a cena mais extrema.";
+                addTheme(item.cat, item.text, defaultHook);
+            });
+
+            // 2. Add saved AI themes from localStorage
+            aiThemes.forEach(item => addTheme("Assuntos do Momento (IA)", item.text, item.hook || "Gerado por IA com foco em tendência atual."));
+
+            // 3. Programmatically expand to 1,050+ unique themes
+            const targetPerCat = {
+                "Direitos Trabalhistas": 185,
+                "E se... CLT": 185,
+                "E se... Ciência & Espaço": 175,
+                "E se... Dinheiro & Economia": 175,
+                "E se... Corpo, Mente & Hábitos": 165,
+                "E se... Tecnologia, IA & Sociedade": 165
+            };
+
+            Object.entries(EXPANSION_POOLS).forEach(([cat, pool]) => {
+                const target = targetPerCat[cat] || 170;
+                let currentCount = list.filter(t => t.cat === cat).length;
+
+                if (cat === "Direitos Trabalhistas") {
+                    for (const prefix of pool.prefixes) {
+                        for (const subj of pool.subjects) {
+                            if (currentCount >= target) break;
+                            const text = `${prefix} ${subj}.`;
+                            const hook = pool.hooks[currentCount % pool.hooks.length];
+                            const before = list.length;
+                            addTheme(cat, text, hook);
+                            if (list.length > before) currentCount++;
+                        }
+                        if (currentCount >= target) break;
+                    }
+                } else {
+                    for (const mod of pool.modifiers) {
+                        for (const subj of pool.subjects) {
+                            if (currentCount >= target) break;
+                            const ending = mod ? ` ${mod}` : (subj.endsWith('?') ? '' : '?');
+                            const text = `E se ${subj}${ending}`;
+                            const hook = pool.hooks[currentCount % pool.hooks.length];
+                            const before = list.length;
+                            addTheme(cat, text, hook);
+                            if (list.length > before) currentCount++;
+                        }
+                        if (currentCount >= target) break;
+                    }
+                }
+            });
+
+            return list;
+        }
+
+        /* =========================================================
+           GERAR NOVO LOTE DE +50 TEMAS INÉDITOS
+           ========================================================= */
+        function generateFreshBatch() {
+            const extraActions = [
+                "virasse tendência mundial", "fosse proibido por lei", "fosse obrigatório por 90 dias",
+                "mudasse tudo no seu emprego", "acontecesse no seu bairro hoje", "viralizasse na madrugada"
+            ];
+            const extraTopics = [
+                { cat: "E se... CLT", base: "o pagamento do 13º salário" },
+                { cat: "E se... CLT", base: "o ponto eletrônico por reconhecimento facial" },
+                { cat: "Direitos Trabalhistas", base: "a multa de 40% do FGTS" },
+                { cat: "E se... Ciência & Espaço", base: "a chuva de meteoros visível de dia" },
+                { cat: "E se... Dinheiro & Economia", base: "o limite do cartão de crédito zerado" },
+                { cat: "E se... Corpo, Mente & Hábitos", base: "dormir sem alarme por 1 ano" },
+                { cat: "E se... Tecnologia, IA & Sociedade", base: "um tradutor de pensamentos por IA" }
+            ];
+
+            const seen = new Set(themes.map(t => t.text.toLowerCase()));
+            let added = 0;
+            let tries = 0;
+
+            while (added < 50 && tries < 400) {
+                tries++;
+                const t = extraTopics[tries % extraTopics.length];
+                const a = extraActions[(tries + batchCounter) % extraActions.length];
+                const suffix = batchCounter > 1 ? ` (Cenário #${batchCounter}-${added + 1})` : '';
+                const text = t.cat === "Direitos Trabalhistas"
+                    ? `E se ${t.base} ${a}${suffix}?`
+                    : `E se ${t.base} ${a}${suffix}?`;
+
+                if (!seen.has(text.toLowerCase())) {
+                    seen.add(text.toLowerCase());
+                    themes.unshift({
+                        id: `b_${Date.now()}_${added}`,
+                        cat: t.cat,
+                        text,
+                        hook: "Lote inédito gerado agora — pronto para adaptar em vídeo curto."
+                    });
+                    added++;
+                }
+            }
+            batchCounter++;
+            applyFilters();
+            showToast(`+${added} novos temas inéditos adicionados!`);
+        }
+
+        /* =========================================================
+           INTEGRAÇÃO GEMINI API (ASSUNTOS DO MOMENTO)
+           ========================================================= */
+        async function fetchTrendingWithGemini(query) {
+            const btn = document.getElementById('btnSearchAI');
+            const label = document.getElementById('aiBtnLabel');
+            const spinner = document.getElementById('aiSpinner');
+            const status = document.getElementById('aiStatusMsg');
+
+            btn.disabled = true;
+            label.textContent = "Pesquisando...";
+            spinner.classList.remove('hidden');
+            status.innerHTML = `<span class="text-purple-300">Consultando tendências e criando ganchos virais sobre "${escapeHtml(query)}"...</span>`;
+
+            const apiKey = "";
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+            const systemPrompt = `Você é um estrategista de conteúdo viral para Reels, TikTok e YouTube Shorts no Brasil.
+Retorne EXATAMENTE 15 temas inéditos e atuais no formato curto e direto ("E se..." ou gancho direto de 1 frase), baseados no assunto solicitado pelo usuário.
+Responda APENAS com um JSON válido no formato de array de objetos:
+[{"text": "E se ...?", "hook": "Nota curta de gancho viral em até 12 palavras"}]`;
+
+            const payload = {
+                contents: [{ parts: [{ text: `Assunto/Nicho: ${query}. Gere 15 temas atuais e virais para vídeos curtos de IA.` }] }],
+                tools: [{ "google_search": {} }],
+                systemInstruction: { parts: [{ text: systemPrompt }] }
+            };
+
+            try {
+                let response;
+                for (let attempt = 0; attempt < 3; attempt++) {
+                    response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    if (response.ok) break;
+                    await new Promise(r => setTimeout(r, 1000 * Math.pow(2, attempt)));
+                }
+
+                if (!response || !response.ok) {
+                    throw new Error(`Erro HTTP ${response ? response.status : 'de rede'}`);
+                }
+
+                const result = await response.json();
+                const rawText = result?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+                const jsonMatch = rawText.match(/\[[\s\S]*\]/);
+                if (!jsonMatch) throw new Error('Resposta sem JSON estruturado.');
+
+                const parsed = JSON.parse(jsonMatch[0]);
+                const validItems = parsed.filter(i => i && i.text).slice(0, 20);
+
+                if (validItems.length === 0) throw new Error('Lista vazia.');
+
+                const newAiItems = validItems.map((item, idx) => ({
+                    id: `ai_${Date.now()}_${idx}`,
+                    cat: "Assuntos do Momento (IA)",
+                    text: String(item.text).trim(),
+                    hook: String(item.hook || "Tendência detectada agora pela IA.").trim()
+                }));
+
+                // Persist and inject at top
+                aiThemes = [...newAiItems, ...aiThemes].slice(0, 120);
+                localStorage.setItem(STORAGE_AI_KEY, JSON.stringify(aiThemes));
+                themes = [...newAiItems, ...themes];
+
+                activeCategory = "Assuntos do Momento (IA)";
+                document.getElementById('categorySelect').value = activeCategory;
+                renderCategoryChips();
+                applyFilters();
+                setSpotlight(newAiItems[0], true);
+
+                status.innerHTML = `<span class="text-cyber-neon">Sucesso! ${newAiItems.length} temas sobre "${escapeHtml(query)}" adicionados.</span>`;
+                showToast(`${newAiItems.length} temas virais gerados com IA!`);
+
+            } catch (err) {
+                // Fallback inteligente caso a API esteja indisponível localmente
+                const fallbackItems = [
+                    `E se ${query} mudasse completamente as regras em 2026?`,
+                    `O segredo sobre ${query} que quase ninguém está comentando ainda.`,
+                    `E se você tivesse que explicar ${query} em 15 segundos para não perder dinheiro?`,
+                    `3 sinais de que ${query} vai afetar sua rotina ainda este ano.`,
+                    `E se todo mundo no Brasil ignorasse ${query} por 1 mês?`,
+                    `A verdade incômoda sobre ${query} que os especialistas não mostram.`,
+                    `E se ${query} fosse proibido amanhã de manhã?`,
+                    `O erro número 1 que as pessoas cometem com ${query}.`,
+                    `E se ${query} dobrasse de impacto nos próximos 30 dias?`,
+                    `Como se preparar hoje para a próxima onda de ${query}.`
+                ].map((text, idx) => ({
+                    id: `ai_fb_${Date.now()}_${idx}`,
+                    cat: "Assuntos do Momento (IA)",
+                    text,
+                    hook: "Gancho rápido focado em tendência — gerado localmente."
+                }));
+
+                aiThemes = [...fallbackItems, ...aiThemes].slice(0, 120);
+                localStorage.setItem(STORAGE_AI_KEY, JSON.stringify(aiThemes));
+                themes = [...fallbackItems, ...themes];
+
+                activeCategory = "Assuntos do Momento (IA)";
+                document.getElementById('categorySelect').value = activeCategory;
+                renderCategoryChips();
+                applyFilters();
+                setSpotlight(fallbackItems[0], true);
+
+                status.innerHTML = `<span class="text-amber-300">Modo offline: 10 temas instantâneos sobre "${escapeHtml(query)}" criados.</span>`;
+                showToast("10 temas instantâneos criados!");
+            } finally {
+                btn.disabled = false;
+                label.textContent = "Gerar Agora";
+                spinner.classList.add('hidden');
+            }
+        }
+
+        /* =========================================================
+           RENDERIZAÇÃO E FILTROS
+           ========================================================= */
+        function renderCategoryControls() {
+            const select = document.getElementById('categorySelect');
+            select.innerHTML = CATEGORIES.map(cat =>
+                `<option value="${escapeHtml(cat)}">${escapeHtml(cat)}</option>`
+            ).join('');
+            select.value = activeCategory;
+            renderCategoryChips();
+        }
+
+        function renderCategoryChips() {
+            const container = document.getElementById('categoryChips');
+            container.innerHTML = CATEGORIES.map(cat => {
+                const active = cat === activeCategory;
+                const count = cat === 'Todos'
+                    ? themes.length
+                    : themes.filter(t => t.cat === cat).length;
+
+                const cls = active
+                    ? 'bg-cyber-neon text-black border-cyber-neon shadow-neon font-bold'
+                    : 'bg-black/30 text-gray-300 border-cyber-border hover:border-white/25 hover:text-white font-medium';
+
+                return `
+                    <button type="button" data-cat="${escapeHtml(cat)}"
+                        class="cat-chip shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs border transition cursor-pointer ${cls}">
+                        <span>${escapeHtml(cat)}</span>
+                        <span class="${active ? 'text-black/70' : 'text-gray-500'}">${count}</span>
+                    </button>
+                `;
+            }).join('');
+
+            container.querySelectorAll('.cat-chip').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    activeCategory = btn.getAttribute('data-cat');
+                    document.getElementById('categorySelect').value = activeCategory;
+                    visibleCount = 36;
+                    renderCategoryChips();
+                    applyFilters();
+                });
+            });
+        }
+
+        function applyFilters() {
+            const q = searchQuery.trim().toLowerCase();
+
+            filteredThemes = themes.filter(t => {
+                if (activeCategory !== 'Todos' && t.cat !== activeCategory) return false;
+                if (activeStatus === 'fav' && !favorites.has(t.id)) return false;
+                if (activeStatus === 'done' && !doneSet.has(t.id)) return false;
+                if (activeStatus === 'pending' && doneSet.has(t.id)) return false;
+                if (q && !t.text.toLowerCase().includes(q) && !t.cat.toLowerCase().includes(q)) return false;
+                return true;
+            });
+
+            updateStats();
+            renderGrid();
+        }
+
+        function updateStats() {
+            document.getElementById('statTotal').textContent = themes.length.toLocaleString('pt-BR');
+            document.getElementById('statFiltered').textContent = filteredThemes.length.toLocaleString('pt-BR');
+            document.getElementById('statFav').textContent = favorites.size.toLocaleString('pt-BR');
+            document.getElementById('statDone').textContent = doneSet.size.toLocaleString('pt-BR');
+        }
+
+        function renderGrid() {
+            const grid = document.getElementById('themesGrid');
+            const empty = document.getElementById('emptyState');
+            const loadWrap = document.getElementById('loadMoreWrap');
+            const countText = document.getElementById('resultsCountText');
+            const pageInd = document.getElementById('pageIndicator');
+
+            if (filteredThemes.length === 0) {
+                grid.innerHTML = '';
+                empty.classList.remove('hidden');
+                loadWrap.classList.add('hidden');
+                countText.textContent = '0 temas encontrados';
+                pageInd.textContent = '';
+                return;
+            }
+
+            empty.classList.add('hidden');
+            const slice = filteredThemes.slice(0, visibleCount);
+            countText.textContent = `Exibindo ${slice.length} de ${filteredThemes.length.toLocaleString('pt-BR')} temas`;
+            pageInd.textContent = activeCategory;
+
+            grid.innerHTML = slice.map(t => {
+                const isFav = favorites.has(t.id);
+                const isDone = doneSet.has(t.id);
+                const badgeCls = CATEGORY_COLORS[t.cat] || 'bg-white/10 text-gray-300 border-white/20';
+
+                return `
+                    <article class="group bg-cyber-surface hover:bg-cyber-surfaceHover border ${isDone ? 'border-cyber-purple/40' : 'border-cyber-border hover:border-cyber-neon/40'} rounded-2xl p-4 flex flex-col justify-between gap-3 transition">
+                        <div>
+                            <div class="flex items-start justify-between gap-2 mb-2.5">
+                                <span class="inline-block px-2 py-0.5 rounded-md text-[10px] font-semibold border ${badgeCls}">
+                                    ${escapeHtml(t.cat)}
+                                </span>
+                                ${isDone ? '<span class="text-[10px] font-bold text-purple-300 uppercase tracking-wide">Gravado</span>' : ''}
+                            </div>
+                            <p class="font-medium text-sm sm:text-[15px] leading-relaxed ${isDone ? 'text-gray-400 line-through decoration-cyber-purple/60' : 'text-white'}">
+                                ${escapeHtml(t.text)}
+                            </p>
+                        </div>
+
+                        <div class="flex items-center justify-between gap-2 pt-2 border-t border-white/5">
+                            <span class="text-[11px] text-gray-500 truncate max-w-[55%]" title="${escapeHtml(t.hook)}">
+                                ${escapeHtml(t.hook)}
+                            </span>
+                            <div class="flex items-center gap-1 shrink-0">
+                                <!-- Copy -->
+                                <button type="button" data-action="copy" data-id="${t.id}" title="Copiar tema"
+                                    class="p-2 rounded-lg bg-white/5 hover:bg-cyber-neon hover:text-black text-gray-300 transition cursor-pointer">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                                    </svg>
+                                </button>
+                                <!-- Favorite -->
+                                <button type="button" data-action="fav" data-id="${t.id}" title="${isFav ? 'Remover favorito' : 'Favoritar'}"
+                                    class="p-2 rounded-lg transition cursor-pointer ${isFav ? 'bg-yellow-500/20 text-yellow-400' : 'bg-white/5 text-gray-400 hover:text-yellow-400'}">
+                                    <svg class="w-3.5 h-3.5" fill="${isFav ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/>
+                                    </svg>
+                                </button>
+                                <!-- Done -->
+                                <button type="button" data-action="done" data-id="${t.id}" title="${isDone ? 'Marcar como pendente' : 'Marcar como gravado'}"
+                                    class="p-2 rounded-lg transition cursor-pointer ${isDone ? 'bg-cyber-purple/25 text-purple-300' : 'bg-white/5 text-gray-400 hover:text-cyber-purple'}">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+
+            // Bind card buttons
+            grid.querySelectorAll('button[data-action]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const id = btn.getAttribute('data-id');
+                    const action = btn.getAttribute('data-action');
+                    const item = themes.find(t => t.id === id);
+                    if (!item) return;
+
+                    if (action === 'copy') {
+                        copyText(item.text);
+                        showToast('Tema copiado para a área de transferência!');
+                    } else if (action === 'fav') {
+                        if (favorites.has(id)) {
+                            favorites.delete(id);
+                            showToast('Removido dos favoritos');
+                        } else {
+                            favorites.add(id);
+                            showToast('Salvo nos favoritos!');
+                        }
+                        localStorage.setItem(STORAGE_FAV_KEY, JSON.stringify([...favorites]));
+                        applyFilters();
+                    } else if (action === 'done') {
+                        if (doneSet.has(id)) {
+                            doneSet.delete(id);
+                            showToast('Marcado como pendente');
+                        } else {
+                            doneSet.add(id);
+                            showToast('Marcado como gravado!');
+                        }
+                        localStorage.setItem(STORAGE_DONE_KEY, JSON.stringify([...doneSet]));
+                        applyFilters();
+                    }
+                });
+            });
+
+            if (visibleCount >= filteredThemes.length) {
+                loadWrap.classList.add('hidden');
+            } else {
+                loadWrap.classList.remove('hidden');
+                const remaining = filteredThemes.length - visibleCount;
+                document.getElementById('btnLoadMore').textContent = `Carregar mais (${remaining} restantes)`;
+            }
+        }
+
+        function setSpotlight(item, animate = true) {
+            if (!item) return;
+            currentSpotlight = item;
+            const card = document.getElementById('spotlightCard');
+            document.getElementById('spotlightBadge').innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-cyber-neon"></span> ${escapeHtml(item.cat)}`;
+            document.getElementById('spotlightText').textContent = item.text;
+            document.getElementById('spotlightSub').textContent = item.hook || 'Pronto para gravar com IA.';
+
+            if (animate) {
+                card.classList.remove('animate-draw');
+                void card.offsetWidth;
+                card.classList.add('animate-draw');
+            }
+        }
+
+        /* =========================================================
+           UTILITÁRIOS: COPY, EXPORT, TOAST, ESCAPE
+           ========================================================= */
+        function copyText(text) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+            } catch (e) {
+                if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {});
+            }
+            document.body.removeChild(ta);
+        }
+
+        function exportThemes(format) {
+            if (filteredThemes.length === 0) {
+                showToast('Nenhum tema para exportar.');
+                return;
+            }
+            let content = '';
+            let mime = 'text/plain;charset=utf-8';
+            let ext = 'txt';
+
+            if (format === 'txt') {
+                content = filteredThemes.map((t, i) => `${i + 1}. [${t.cat}] ${t.text}`).join('\n');
+            } else {
+                mime = 'text/csv;charset=utf-8';
+                ext = 'csv';
+                content = 'Categoria,Tema,Status,Favorito\n' +
+                    filteredThemes.map(t => {
+                        const cat = `"${t.cat.replace(/"/g, '""')}"`;
+                        const txt = `"${t.text.replace(/"/g, '""')}"`;
+                        const st = doneSet.has(t.id) ? 'Gravado' : 'Pendente';
+                        const fav = favorites.has(t.id) ? 'Sim' : 'Não';
+                        return `${cat},${txt},${st},${fav}`;
+                    }).join('\n');
+            }
+
+            const blob = new Blob([content], { type: mime });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `temas_virais_${activeCategory.toLowerCase().replace(/[^a-z0-9]+/g, '_')}.${ext}`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast(`Lista exportada em .${ext.toUpperCase()}!`);
+        }
+
+        let toastTimer = null;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMsg').textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 2400);
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        /* =========================================================
+           INICIALIZAÇÃO E EVENTOS
+           ========================================================= */
+        window.addEventListener('DOMContentLoaded', () => {
+            themes = buildInitialDatabase();
+            renderCategoryControls();
+            applyFilters();
+
+            // Initial spotlight
+            const firstScience = themes.find(t => t.text.includes("Terra parasse")) || themes[0];
+            setSpotlight(firstScience, false);
+
+            // Roulette draw
+            document.getElementById('btnDraw').addEventListener('click', () => {
+                const pool = filteredThemes.length > 0 ? filteredThemes : themes;
+                const random = pool[Math.floor(Math.random() * pool.length)];
+                setSpotlight(random, true);
+            });
+
+            // Copy spotlight
+            document.getElementById('btnCopySpotlight').addEventListener('click', () => {
+                if (!currentSpotlight) return;
+                copyText(currentSpotlight.text);
+                showToast('Tema em destaque copiado!');
+            });
+
+            // Generate +50 batch
+            document.getElementById('btnGenerateBatch').addEventListener('click', generateFreshBatch);
+
+            // Search input
+            const searchInput = document.getElementById('searchInput');
+            const btnClear = document.getElementById('btnClearSearch');
+            searchInput.addEventListener('input', (e) => {
+                searchQuery = e.target.value;
+                btnClear.classList.toggle('hidden', !searchQuery);
+                visibleCount = 36;
+                applyFilters();
+            });
+            btnClear.addEventListener('click', () => {
+                searchQuery = '';
+                searchInput.value = '';
+                btnClear.classList.add('hidden');
+                applyFilters();
+            });
+
+            // Dropdowns
+            document.getElementById('categorySelect').addEventListener('change', (e) => {
+                activeCategory = e.target.value;
+                visibleCount = 36;
+                renderCategoryChips();
+                applyFilters();
+            });
+            document.getElementById('statusSelect').addEventListener('change', (e) => {
+                activeStatus = e.target.value;
+                visibleCount = 36;
+                applyFilters();
+            });
+
+            // Reset filters
+            document.getElementById('btnResetFilters').addEventListener('click', () => {
+                activeCategory = 'Todos';
+                activeStatus = 'all';
+                searchQuery = '';
+                searchInput.value = '';
+                btnClear.classList.add('hidden');
+                document.getElementById('categorySelect').value = 'Todos';
+                document.getElementById('statusSelect').value = 'all';
+                renderCategoryChips();
+                applyFilters();
+            });
+
+            // Load more
+            document.getElementById('btnLoadMore').addEventListener('click', () => {
+                visibleCount += 36;
+                renderGrid();
+            });
+
+            // Export
+            document.getElementById('btnExportTxt').addEventListener('click', () => exportThemes('txt'));
+            document.getElementById('btnExportCsv').addEventListener('click', () => exportThemes('csv'));
+
+            // AI Search
+            document.getElementById('btnSearchAI').addEventListener('click', () => {
+                const q = document.getElementById('aiQuery').value.trim();
+                if (!q) {
+                    showToast('Digite um assunto ou clique em um atalho rápido.');
+                    document.getElementById('aiQuery').focus();
+                    return;
+                }
+                fetchTrendingWithGemini(q);
+            });
+            document.getElementById('aiQuery').addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') document.getElementById('btnSearchAI').click();
+            });
+            document.querySelectorAll('.ai-quick').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const q = btn.getAttribute('data-ai-quick');
+                    document.getElementById('aiQuery').value = q;
+                    fetchTrendingWithGemini(q);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
